@@ -38,6 +38,8 @@ def main() -> None:
         sys.exit(f"Error: file '{args.filename}' not found.")
     except UnicodeDecodeError:
         sys.exit(f"Error: '{args.filename}' is not a UTF-8 text file.")
+    except IsADirectoryError:
+        sys.exit(f"Error: '{args.filename}' is not a UTF-8 text file.")
 
     tokens = tokenise(text)
 

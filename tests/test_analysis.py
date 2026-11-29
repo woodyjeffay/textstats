@@ -23,6 +23,8 @@ def test_word_frequencies_counts_and_orders():
     tokens = ["the", "cat", "the", "dog", "the", "cat"]
     assert word_frequencies(tokens) == [("the", 3), ("cat", 2), ("dog", 1)]
 
+def test_word_frequencies_breaks_ties_at_top_cutoff():
+    assert word_frequencies(["pear", "fig", "apple"], top=2) == [("apple", 1), ("fig", 1)]
 
 def test_word_frequencies_breaks_ties_alphabetically():
     tokens = ["pear", "apple", "fig", "apple", "pear", "fig"]

@@ -10,11 +10,10 @@ def tokenise(text: str) -> list[str]:
 
 def word_frequencies(tokens: list[str], top: int | None = None) -> list[tuple[str, int]]:
     """Return the most common words with their counts."""
-    return sorted(Counter(tokens).most_common(top), key=lambda x: (-x[1], x[0]))
+    return sorted(Counter(tokens).items(), key=lambda x: (-x[1], x[0]))[:top]
 
 def ngrams(tokens: list[str], n: int) -> list[tuple[str, ...]]:
     """Return every run of n consecutive tokens."""
-    # Fails when n < 1
     if n < 1:
         raise ValueError("n must be a positive integer")
     return [tuple(tokens[i:i+n]) for i in range(len(tokens)-n+1)]
