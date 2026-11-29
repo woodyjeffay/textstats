@@ -40,29 +40,3 @@ Top 2 2-grams
   of the                         1,840
   in the                         1,146
 ```
-
-Words and n-grams with equal counts are listed alphabetically.
-
-The file must be UTF-8. If it is missing or in another encoding, `textstats` prints an error and exits.
-
-## Tokenisation rules
-
-- Text is lowercased.
-- A token is a run of letters, including accented letters (“café” and “naïve” are single tokens).
-- Numbers and underscores are not words and are dropped (“in 1984” gives `in`).
-- An apostrophe between letters keeps the word whole, so “don’t” is one token.
-- Curly apostrophes (’) are converted to straight ones ('), so “don’t” and “don't” count as the same word.
-- Quotation marks around a word are stripped (“'hello'” gives `hello`).
-- Hyphens split words, so “well-known” gives `well` and `known`.
-- A number joined to letters loses its digits: “2nd’s” gives `nd's`.
-
-## Running the tests
-
-```bash
-pip install -e ".[dev]"
-pytest
-```
-
-## A limitation of type–token ratio
-
-Type–token ratio falls as a text gets longer, because common words keep repeating while new words appear more and more rarely. It is therefore only a fair comparison between texts of similar length.
