@@ -15,3 +15,7 @@ dev = ["pytest"]
 
 [project.scripts]
 textstats = "textstats.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
