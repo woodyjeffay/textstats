@@ -15,8 +15,6 @@ pip install .
 
 ## Usage
 
-`samples/sample.txt` is the full text of Herman Melville’s *Moby-Dick* (1851, public domain).
-
 ```bash
 textstats samples/sample.txt                 # summary plus the top 10 words
 textstats samples/sample.txt --top 20        # the top 20 words
